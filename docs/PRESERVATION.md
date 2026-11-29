@@ -53,6 +53,9 @@ Filled at S13 from the behaviour checks (Ruffle renders of the original and the 
   82 checkpoints (29 unattended, 53 along the timeline): 82 of 82 pixel-identical, the same 25 handlers run. In both
   sessions the code of frame 11's init action runs at tick 1, as the movie loads, so the direct jump from the menu to
   the course finds its functions defined.
+- 2026-11-29, re-checked after comment-only edits to two sources (`DoInitAction.as`, `CBikeSynchronizer.as`): 82 of
+  82 pixel-identical, every render byte-identical to the previous check's, the same 25 handlers run. The compare now
+  records the sha256 of the rebuilt file its renders show, so a later edit that rebuilds the same bytes keeps this check.
 - What the renders show. Without input (the first 29 checkpoints): the loader on the first frame, then the title menu
   (Start Game and More Games beside the control instructions) on every other checkpoint, its background animated;
   playback stops there, so a label's checkpoint shows the menu, not the frame the label names. Along the timeline: course 1
