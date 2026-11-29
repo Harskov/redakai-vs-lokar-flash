@@ -10,5 +10,5 @@ A point mass: `pos`, `prevPos`, `mass`, `acc` and an optional clip `mc`. `verlet
 
 ## Evidence
 
-- `new CParticle(x, y, 3)` three times in `initLevel`; the body particle's `mc` is `mc_level.mc.mc_bike.mc_test`
+- `new CParticle(x, y, 3)` three times in `initLevel`; the body particle's `mc` is `mc_level.mc.mc_bike.mc_test`, a clip the movie does not have (sprite 208, `mc_bike`, places nothing)
 - `CParticleEngine.verlet` passes damping 0.995

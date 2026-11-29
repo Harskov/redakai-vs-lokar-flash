@@ -40,8 +40,8 @@ class CBikeSynchronizer
       sync.mc_forward_wheel._y = pt.y;
    }
    // keeps the three particles and takes the body clip's geometry once, from its marker clips:
-   // the front fork's direction and where it crosses the clip's y = 0, and the top of the back
-   // spring, in mc_body_man's and mc's space
+   // the front fork's direction and where it crosses y = 0, and the back spring's top; the spring
+   // clips (mc_f_spring, mc_b_spring) are not in the movie, so those two readings find no clip
    // registers: r2 = the alias of this (sync)
    function setParticles(pBody_, pBWheel_, pFWheel_)
    {
@@ -61,9 +61,9 @@ class CBikeSynchronizer
       sync.bdir.x -= sync.mc_bike.mc.mc_b_spring._x;
       sync.bdir.y -= sync.mc_bike.mc.mc_b_spring._y;
    }
-   // puts the body clip on the particles: mc_bike at pBody, turned along the wheelbase; the front spring
-   // clip on the front wheel, with mc_body_man slid along x to keep fpos on the fork's line; the back
-   // spring clip on the back wheel, turned by the angle between bdir and its direction to bpos now
+   // puts the body clip on the particles: mc_bike at pBody, turned along the wheelbase; the front and
+   // back spring clips on their wheels, with mc_body_man slid along x to keep fpos on the fork's line;
+   // the movie has no spring clip (mc_f_spring, mc_b_spring), so those writes reach nothing
    // registers: r2 = the alias of this (sync), r3 = the point carried between the clips' spaces (pt), r4 = the wheelbase and then the back spring's direction (dir), r5 = the slide of mc_body_man along x (dx)
    function process()
    {

@@ -1,6 +1,7 @@
 // the game's init script, run once: its functions, then its variables with their starting values
-// keeps the music loop in step with the mute state: with the sound on, the loop in use
-// (mc_sloop_zast while zastSoundFlag is set, else mc_sloop) plays at frame 2 and the other sits at 3
+// keeps the music loop clip in step with the mute state: with the sound on, the loop in use
+// (mc_sloop_zast while zastSoundFlag is set, else mc_sloop) plays at frame 2 and the other sits at 3;
+// the movie has no clip of either name, so the calls reach nothing
 function updateSoundLoop()
 {
    // !FAKE: the author wrote if(!stopSoundFlag); the doubled parentheses keep the double Not before the branch
@@ -18,7 +19,8 @@ function updateSoundLoop()
       }
    }
 }
-// mutes the music: the loop clip in use (mc_sloop_zast while zastSoundFlag is set, else mc_sloop) goes to frame 3
+// mutes the music as written: the loop clip in use (mc_sloop_zast while zastSoundFlag is set, else
+// mc_sloop) goes to frame 3 and stopSoundFlag is set; neither clip is in the movie, so only the flag changes
 function soundOff()
 {
    if(zastSoundFlag)
@@ -31,7 +33,8 @@ function soundOff()
    }
    stopSoundFlag = true;
 }
-// unmutes the music: the loop clip in use goes back to frame 2
+// unmutes the music as written: the loop clip in use goes back to frame 2 and stopSoundFlag is
+// cleared; neither loop clip is in the movie, so only the flag changes
 function soundOn()
 {
    if(zastSoundFlag)
@@ -44,8 +47,8 @@ function soundOn()
    }
    stopSoundFlag = false;
 }
-// a new game: zero scores, timeCounter and stargeted, ten lives, the music over to mc_sloop
-// (updateSoundLoop with zastSoundFlag cleared, unless muted), then level 0 so that
+// a new game: zero scores, timeCounter and stargeted, ten lives, zastSoundFlag cleared for the
+// in-game loop clip mc_sloop (not in the movie; updateSoundLoop), then level 0 so that
 // nextLevel steps into level 1
 function gameStart()
 {
@@ -96,7 +99,9 @@ function playSnd(lib_snd)
    s.attachSound(lib_snd);
    s.start();
 }
-// sets up level `level`: the minimap's marks, the level clip, the bike's three particles and its springs, the camera, the sound loop
+// sets up level `level`: the level clip, the bike's three particles and its springs, the camera;
+// the minimap, the loop and message clips, the background layers (mc_grass, mc_hill), s1-s10 and
+// mc_test it also addresses are not in the movie
 // registers: r1 = the counter (i), r2 = the particle at the forward wheel (forwardPart), r3 = the particle at the bike (bikePart), r4 = the particle at the back wheel (backPart)
 function initLevel()
 {
@@ -164,7 +169,7 @@ function initLevel()
    }
 }
 // the game's per-frame step (the frame-15 clip's enterFrame calls it): while gameState is 0, the clock,
-// the arrow-key tilt, the physics, the pickups, the shots (F, G), the finish and the rider's hit tests
+// the arrow-key tilt, the physics, the pickups s1-s20 (no level places them), the shots (F, G), the finish and the rider's hit tests
 function processGame()
 {
    engine.gravity = 4;
@@ -457,8 +462,8 @@ function getTimeString(time)
    minText + ":" + secText;
    return minText + ":" + secText;
 }
-// undo pauseGame: clear the message box ("empty"), restart the rider's animation, gameState 0;
-// mc_sloop (probably the looping sound's clip) goes back to frame 2 unless sound is off
+// undo pauseGame: restart the rider's animation, gameState 0; the message box (mc_messageF, to
+// "empty") and the loop clip mc_sloop (to frame 2 unless muted) are clips the movie does not have
 function resume()
 {
    // !FAKE: the author wrote if(!stopSoundFlag); the doubled parentheses keep the double Not before the branch
@@ -471,8 +476,8 @@ function resume()
    bikeSync.mc_bike.mc.mc_body_man.mc.startAnim();
    gameState = 0;
 }
-// pause the game: show the "pause" message, stop the rider's animation, gameState 4;
-// mc_sloop (probably the looping sound's clip) goes to frame 3 unless sound is off
+// pause the game: stop the rider's animation, gameState 4; the "pause" message (mc_messageF) and
+// the loop clip mc_sloop (to frame 3 unless muted) are clips the movie does not have
 function pauseGame()
 {
    // !FAKE: the author wrote if(!stopSoundFlag); the doubled parentheses keep the double Not before the branch

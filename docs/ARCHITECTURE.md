@@ -3,7 +3,7 @@
 How the game works, read from the scripts. Every claim names the function, frame label or instance
 name it comes from; where the scripts do not settle a question, the page says so. Function names are
 the ledger's (`docs/CODE-MAP.md` maps each to its file); `matched` means the source in `src/` is
-accepted, the rest is still the reference line.
+accepted and compiles to the original's code.
 
 ## The file
 
@@ -58,8 +58,8 @@ standard Flash timeline behaviour; the scripts don't state it.
 - `processGame` runs every frame. While `gameState == 0` it adds the frame time to `timeCounter`,
   calls `showTime`, tilts the bike with the arrow keys (`CMan.LEFT_BUTTON` 37, `RIGHT_BUTTON` 39) along
   `calcBikeNVector`, steps `engine.process()`, `bikeSync.process()`, `objCamera.process()` and the two
-  parallax layers, plays the `pio` clip of each visible level clip `s1`…`s20` the bike touches (once,
-  marked `bikehit`; what they are is not known), fires on the G and F keys (key codes 71, 70), brings the helicopter in when
+  parallax layers (whose clips no level has), tests the level clips `s1`…`s20` for the bike's touch (to play
+  their `pio` clip once and mark them `bikehit`; no level places a clip of those names), fires on the G and F keys (key codes 71, 70), brings the helicopter in when
   `helicounter` reaches 200, ends the level at `mc_finish`, and calls `loose` when the rider's head,
   body or leg point (`h`, `b`, `l`) hits the ground map.
 
@@ -72,7 +72,8 @@ A Verlet particle system (`docs/gameplay-cparticleengine.md`): `CParticleEngine.
 time since the last call and runs up to `maxSteps` (2) fixed steps of `t` (0.02 s), each: forces
 (gravity × mass), the wheels' added accelerations, `verlet`, the spring constraints, the wheel
 collisions against the hit clip. `CWheel` samples 32 points on its rim against the hit map and pushes
-itself out; `CBikeSynchronizer` places the bike, springs and rider clips from the three particles.
+itself out; `CBikeSynchronizer` places the bike and rider clips from the three particles, and spring clips the
+movie does not have (`mc_f_spring`, `mc_b_spring`: the bike body, sprite 97, names neither).
 
 ## The combat layer
 
