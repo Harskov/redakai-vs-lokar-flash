@@ -646,7 +646,7 @@
         "source_path": "src/DefineSprite_205/frame_1/DoAction.as",
         "progress_categories": [
           "gameplay",
-          "gameplay.205"
+          "gameplay.timeline-game"
         ]
       }
     },
@@ -679,7 +679,7 @@
         "source_path": "src/DefineSprite_205/frame_2/DoAction.as",
         "progress_categories": [
           "gameplay",
-          "gameplay.205"
+          "gameplay.timeline-game"
         ]
       }
     },
@@ -3233,19 +3233,6 @@
       }
     },
     {
-      "id": "gameplay.205",
-      "name": "gameplay/205",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "total_code": 26,
-        "matched_code": 26,
-        "matched_code_percent": 100.0,
-        "total_functions": 4,
-        "matched_functions": 4,
-        "matched_functions_percent": 100.0
-      }
-    },
-    {
       "id": "gameplay.bullet_id",
       "name": "gameplay/bullet_id",
       "measures": {
@@ -3445,11 +3432,11 @@
       "name": "gameplay/timeline-game",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": 1463,
-        "matched_code": 1463,
+        "total_code": 1489,
+        "matched_code": 1489,
         "matched_code_percent": 100.0,
-        "total_functions": 43,
-        "matched_functions": 43,
+        "total_functions": 47,
+        "matched_functions": 47,
         "matched_functions_percent": 100.0
       }
     },
