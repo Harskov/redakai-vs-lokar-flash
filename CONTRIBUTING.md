@@ -16,7 +16,7 @@ copied here: the work is clean-room from the original file.
 
 - `tools/check.py` exports the P-code of both files with the pinned FFDec and compares every script's functions under the criterion; `tools/lint_as.py` is the readability lint the maintainer's tooling applies before accepting a function (`python3 tools/lint_as.py src/...`).
 - A unit file's `// @reference <fn>` line marks a function not yet written; replace the line with the function and keep every other line. The top-level stream of a script is itself a function (`<unit>_main`).
-- Write what the P-code says: FFDec's compiler emits one `Push` per value, and, when the pin names the project's define-kind patch (`configure.py` builds it), the original's header kind: `DefineFunction` for a body that calls `eval` or `set`, `DefineFunction2` for parameters, a register local (list the locals in a `// registers:` comment above the function), a preloadable name such as `this` or `_root`, or an enclosing function, `DefineFunction` otherwise; the normalizer absorbs push merging, register and label numbering and the two `var` lines an obfuscator leaves at the top of a stream (control-character names), nothing else. `tools/check.py` exports both files with FFDec's AS1/2 deobfuscator on, as the maintainer's tooling does.
+- Write what the P-code says: FFDec's compiler emits one `Push` per value, and, when the pin names the project's define-kind patch (`configure.py` builds it), the original's header kind: `DefineFunction` for a body that calls `eval` or `set`, `DefineFunction2` for parameters, a register local (list the locals in a `// registers:` comment above the function), a preloadable name such as `this` or `_root`, or an enclosing function, `DefineFunction` otherwise; before it compares two listings, the normalizer removes these differences and no others: how values are grouped into `Push` actions, register and label numbering, and the two `var` lines an obfuscator leaves at the top of a stream (control-character names). `tools/check.py` exports both files with FFDec's AS1/2 deobfuscator on, as the maintainer's tooling does.
 - Names come from evidence only (a string literal, a linkage name, a frame label, a field); a systematic `fn_<unit>_<n>` stays until evidence exists.
 
 
@@ -36,5 +36,7 @@ uncertain, at most three lines per function; they never narrate the code. One de
 
 ## Pull requests
 
-Small, one subsystem or a handful of functions each; the subject says what changed. The audit workflow refuses any
-game-derived file. AI-assisted source is welcome when it meets the criterion and the lint; say so in the pull request.
+Keep a pull request small: one subsystem or a handful of functions. Its title names the result a reviewer can see
+("Match `func_00123456` and its two callers"), not the activity ("Camera work"). In a comment and in the description,
+name the function or the variable that acts and say what it does in literal words ("reads", "adds", "calls"). The audit
+workflow refuses any game-derived file. AI-assisted source is welcome when it meets the criterion and the lint; say so in the pull request.
