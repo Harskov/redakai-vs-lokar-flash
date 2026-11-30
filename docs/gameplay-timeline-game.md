@@ -20,7 +20,7 @@ Inside the levels (`mc_level`, sprite 387, frames `level1`...`level6`):
 - `mc_fon`, the background: sprite 159 in levels 1, 2, 4, 5, 6 and sprite 358 in level 3. Each script picks one of five frames at random for a clip named `bg`, and neither sprite places a clip of that name (no PlaceObject of the original names one), so each level shows one fixed backdrop.
 - the boxes `box1`...`box7` (sprite 197, 72 placements): each waits on frame 1; the shot checker plays it on a bullet hit and it holds at frame 11. Their counterparts in the box mask (sprite 198: `mask_mc` in level 1, `mask_hit_mc` inside the hit map `mc_hit`) play with them, so the ground the wheels touch changes when a box breaks.
 - `maskman_mc`, the masked man: sprite 218 in levels 1-5 (held at 34) and sprite 385 in level 6 (held at 5); `processGame` plays it from frame 2 when the bike is within 190 px of `mc_finish`.
-- `things53` (sprite 206) inside `hoterelement` (sprite 207, in every level): holds either of its two frames and contains sprite 205 (`thingsin`, gameplay-205.md).
+- `things53` (sprite 206) inside `hoterelement` (sprite 207, 16 placements across the six level sprites): holds either of its two frames and contains sprite 205 (`thingsin`), a two-frame switch: on each frame an `onEnterFrame` handler sends it to frame 2 while `_root.rotates` is 53 and back to frame 1 otherwise. No script writes `rotates` and no text field is bound to it, so what turns the switch is not known.
 
 ## Functions
 
@@ -28,6 +28,10 @@ Inside the levels (`mc_level`, sprite 387, frames `level1`...`level6`):
 - `DefineSprite_197_frame_1_DoAction_main` (matched) — the destructible box (box1-box7 in the level sprites) waits on frame 1; the bullet checker plays it on a bullet hit; the doubled stop() is in the original
 - `DefineSprite_197_frame_11_DoAction_main` (matched) — the box's last frame: holds after the destruction animation
 - `DefineSprite_198_frame_1_DoAction_main` (matched) — holds the box mask (198: mask_mc in level 1, mask_hit_mc in the hit map) on frame 1; its box6 and box7 children play with the boxes
+- `DefineSprite_205_frame_1_DoAction_main` (matched) — holds sprite 205 (thingsin in every level's hoterelement) on frame 1 and installs the handler that moves it to frame 2 when _root.rotates is 53
+- `DefineSprite_205_frame_1_DoAction.onEnterFrame` (matched) — per frame: moves to frame 2 when _root.rotates is 53, else holds; no script writes rotates, so the trigger is not known
+- `DefineSprite_205_frame_2_DoAction_main` (matched) — holds sprite 205 on frame 2 and installs the handler that returns it to frame 1 unless _root.rotates is 53; no script writes rotates
+- `DefineSprite_205_frame_2_DoAction.onEnterFrame` (matched) — per frame: holds while _root.rotates is 53, else returns to frame 1 (frame 1's counterpart)
 - `DefineSprite_206_frame_1_DoAction_main` (matched) — holds sprite 206 (things53 inside the hoterelement clip of every level) on frame 1
 - `DefineSprite_206_frame_2_DoAction_main` (matched) — holds sprite 206 on frame 2; no script sends it there
 - `DefineSprite_218_frame_1_DoAction_main` (matched) — holds maskman_mc (218, in levels 1-5) on frame 1 until processGame plays it near the finish line
@@ -73,12 +77,14 @@ Inside the levels (`mc_level`, sprite 387, frames `level1`...`level6`):
 - `keyPressed` is called by both keyDown handlers and defined nowhere in the scripts
 - `hell`, started when the helicopter returns, is never assigned by a script
 - what `sd1` is, and what sends `things53` to its frame 2
+- what `rotates` was meant to count: sprite 205 tests `_root.rotates == 53`, and no script writes it
 - what the switch (sprite 399) was meant to restore: `soundOn` and `soundOff` are never called; its `on` frame carries a StartSound of sound 6 (`btnon`), so a press while off starts that loop again, and nothing restarts `intro` before the next entry of frame 15
 
 ## Evidence
 
 - placements on root frame 15 (the original's PlaceObject tags): sprite 33 `mc_control`, 446 `helicop`, 453 `bomb`, 455 `bullet_checker_mc`, 408 `health_mc`, 415 `score_mc`, 437 `themask_mc`, 440 `sd1`, 443 `crash`, 449 `explode_mc`, sprite 399 unnamed
-- placements in the level sprites 219, 229, 367, 374, 379, 386: `mc_fon` (159, 358), `box1`...`box7` (197), `mask_mc` and `mask_hit_mc` (198), `maskman_mc` (218, 385), `hoterelement` (207) holding `things53` (206)
+- placements in the level sprites 219, 229, 367, 374, 379, 386: `mc_fon` (159, 358), `box1`...`box7` (197), `mask_mc` and `mask_hit_mc` (198), `maskman_mc` (218, 385), `hoterelement` (207, 16 placements) holding `things53` (206), which holds `thingsin` (205)
+- `_root.rotates == 53` in both `onEnterFrame` handlers of sprite 205 (`src/DefineSprite_205/frame_1/DoAction.as`, `src/DefineSprite_205/frame_2/DoAction.as`); no other script names `rotates`
 - `_root.health_mc.nextFrame()` and `_currentframe >= 4` in the bomb's clip action; `score_mc.gotoAndPlay(2)` and `(18)` in the shot checker, `(34)` in the bomb's
 - `_root.crash.gotoAndPlay(2)` in `loose`; `_root.lifee -= 1; _root.replay();` in `DefineSprite_443_frame_51_DoAction.onEnterFrame`
 - `mc_level.mc.maskman_mc.gotoAndPlay(2)` and `themask_mc.gotoAndStop(508)` in `processGame`

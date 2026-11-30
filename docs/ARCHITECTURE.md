@@ -116,7 +116,6 @@ the built class beside the released jar.
 
 - [audio](audio.md) — 6 function(s)
 - [core](core.md) — 13 function(s)
-- [gameplay/205](gameplay-205.md) — 4 function(s)
 - [gameplay/bullet_id](gameplay-bullet-id.md) — 4 function(s)
 - [gameplay/cback](gameplay-cback.md) — 4 function(s)
 - [gameplay/cbikesynchronizer](gameplay-cbikesynchronizer.md) — 6 function(s)
@@ -132,7 +131,7 @@ the built class beside the released jar.
 - [gameplay/lib_man](gameplay-lib-man.md) — 1 function(s)
 - [gameplay/rocket_id](gameplay-rocket-id.md) — 2 function(s)
 - [gameplay/timeline-1](gameplay-timeline-1.md) — 1 function(s)
-- [gameplay/timeline-game](gameplay-timeline-game.md) — 43 function(s)
+- [gameplay/timeline-game](gameplay-timeline-game.md) — 47 function(s)
 - [gameplay/timeline-logo](gameplay-timeline-logo.md) — 2 function(s)
 - [gameplay/timeline-soundatta](gameplay-timeline-soundatta.md) — 1 function(s)
 - [platform](platform.md) — 1 function(s)
