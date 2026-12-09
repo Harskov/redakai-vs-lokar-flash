@@ -60,8 +60,9 @@ standard Flash timeline behaviour; the scripts don't state it.
   `calcBikeNVector`, steps `engine.process()`, `bikeSync.process()`, `objCamera.process()` and the two
   parallax layers (whose clips no level has), tests the level clips `s1`…`s20` for the bike's touch (to play
   their `pio` clip once and mark them `bikehit`; no level places a clip of those names), fires on the G and F keys (key codes 71, 70), brings the helicopter in when
-  `helicounter` reaches 200, ends the level at `mc_finish`, and calls `loose` when the rider's head,
-  body or leg point (`h`, `b`, `l`) hits the ground map.
+  `helicounter` reaches 200, ends the level at `mc_finish`, and calls `loose` when one of the rider clip's three
+  points (`h`, `b`, `l`) hits the ground map. The placements put the three points on the top of the bike: `h` just over
+  the front wheel, `b` about at the rider's back, `l` just over the back wheel.
 
 `gameState` values, from their writers: 0 playing (`initLevel`, `resume`), 1 lost (`loose`), 2 level
 complete (`processGame`), 3 game won (`processGame`), 4 paused (`pauseGame`).
