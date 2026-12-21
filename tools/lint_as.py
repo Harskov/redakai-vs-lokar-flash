@@ -56,7 +56,7 @@ ARTIFACT = re.compile(r"§§|//\s*unresolved|^\s*loop\d+:|\baddr\d+\b|^\s*undefi
 # `matched`, a K-file by its section (`K1 §6`), an attempt by its number (`attempt 2`, `attempt 12`), a round (`remediation`) and
 # `normalizers`; `unmatched` and `matching` stay the game's words (remediation 2026-10-17-remediation-37, redakai run
 # 2026-10-17-043 F-3: a comment saying `process is not matched yet` linted clean)
-PROCESS = re.compile(r"\b(run \d{4}-\d{2}-\d{2}|score:? \d+|F-\d+\b|K[1-9]-|K[1-9]\s*§\s*\d+|round [A-Z]-?\d|remediation|FFDec|ffdec"
+PROCESS = re.compile(r"\b(run \d{4}-\d{2}-\d{2}|score:? \d+|F-\d+\b|K(?:[1-9]|1[01])-|K(?:[1-9]|1[01])\s*§\s*\d+|round [A-Z]-?\d|remediation|FFDec|ffdec"
                      r"|normali[sz]ers?|matched|attempt[- ]#?\d+|ledger|batch|campaign)\b"
                      r"|\bmatch\w*\s+(?:at\s+)?\d{1,3}(?:\.\d+)?\s?%|\b\d{1,3}(?:\.\d+)?\s?%\s+match", re.I)
 PLACEHOLDER = re.compile(r"\b(TODO|FIXME|XXX)\b|\?\?\?")
